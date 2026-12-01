@@ -113,7 +113,9 @@ const DATA_SERVICIOS: ServiceCategory[] = [
             { name: "Mecánico a Domicilio", contactName: "Fabian Quiroga", phone: "+54 9 3812 02-8777" },
             { name: "Gomero", contactName: "Julio Carrazano", phone: "3816789472", location: "Atahualpa Yupanki Km 20, Raco" },
             { name: "Gomero", contactName: "Hugo Erazo", phone: "3815467085", location: "Ruta 341 Km 29.5, El Siambón" },
-            { name: "Gomero", contactName: "Leo Olea", location: "Ruta 340 Km 19 (El Portezuelo - Valle de San Javier)" }
+            { name: "Gomero", contactName: "Leo Olea", location: "Ruta 340 Km 19 (El Portezuelo - Valle de San Javier)" },
+            { name: "Albañil", contactName: "Esteban Fernandez", phone: "3812362828" },
+            { name: "Jardinero", contactName: "Esteban Fernandez", phone: "3812362828" }
         ]
     },
     {
