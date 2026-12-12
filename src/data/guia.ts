@@ -65,8 +65,8 @@ export const DATA_RESIDUOS_SECOS: CronogramaResiduos[] = [
   { dia: "Viernes", zona: "Valle de San Javier." }
 ];
 export const DATA_RESIDUOS_HUMEDOS: CronogramaResiduos[] = SUSPENSION_ACTIVA
-  ? [{ dia: "Jueves 30/4", zona: "A partir de las 08:00 hs" }]
-  : [{ dia: "Lunes y Viernes", zona: "A partir de las 08:00 hs" }];
+  ? [{ dia: "Jueves 30/4", zona: "A partir de las 07:00 hs" }]
+  : [{ dia: "Lunes y Viernes", zona: "A partir de las 07:00 hs" }];
 
 export const NOTA_RESIDUOS = "Los residuos secos deben depositarse después de las 12:00 hs. Para residuos especiales (chatarra o escombros), comunicarse con la Comuna.";
 export const NOTA_RESIDUOS_HUMEDOS = "Respetar el día y horario establecido. De lo contrario, no sacar la basura para mantener la limpieza.";
@@ -114,7 +114,7 @@ export const DATA_NORMATIVAS: SeccionGuia[] = [
     titulo: "¡Juntos construimos un Raco más limpio!",
     bajada: "Pequeñas acciones de cada uno hacen una gran diferencia para toda la comunidad.",
     contenido: [
-      "Cumplí con el horario de recolección de residuos establecido (Lunes y Viernes, a partir de las 8hs).",
+      "Cumplí con el horario de recolección de residuos establecido (Lunes y Viernes, a partir de las 7hs).",
       "Si ves basura y podés levantarla, hacelo aunque no sea tuya.",
       "No dejes los residuos en el suelo ni al alcance de perros u otros animales.",
       "No uses el espacio público ni sitios baldíos como basural improvisado.",

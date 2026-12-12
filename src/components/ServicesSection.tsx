@@ -115,7 +115,8 @@ const DATA_SERVICIOS: ServiceCategory[] = [
             { name: "Gomero", contactName: "Hugo Erazo", phone: "3815467085", location: "Ruta 341 Km 29.5, El Siambón" },
             { name: "Gomero", contactName: "Leo Olea", location: "Ruta 340 Km 19 (El Portezuelo - Valle de San Javier)" },
             { name: "Albañil", contactName: "Esteban Fernandez", phone: "3812362828" },
-            { name: "Jardinero", contactName: "Esteban Fernandez", phone: "3812362828" }
+            { name: "Jardinero", contactName: "Esteban Fernandez", phone: "3812362828" },
+            { name: "Jardinero", contactName: "Isaias Herrera", phone: "3814472675" }
         ]
     },
     {
@@ -147,7 +148,8 @@ const DATA_SERVICIOS: ServiceCategory[] = [
             { name: "Claudia Lencina", phone: "3816593047" },
             { name: "Limpieza de Vivienda y Administrativa Contable", contactName: "Delgado Rosa Patricia", phone: "3814785860" },
             { name: "Cristina Arce", phone: "3816639580" },
-            { name: "Stella Maris Arce", phone: "3812225206" }
+            { name: "Stella Maris Arce", phone: "3812225206" },
+            { name: "Priscila Diaz", phone: "3815233453" }
         ]
     },
     {
