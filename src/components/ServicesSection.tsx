@@ -30,6 +30,16 @@ interface ServiceCategory {
     items: ServiceItem[];
 }
 
+// Arma el número en formato internacional que exige WhatsApp (549 + característica + número).
+// Acepta números locales ("3812362828") o con +54 sin el 9 de celular. Si no reconoce el formato, lo deja como está.
+const toWhatsApp = (phone: string) => {
+    const digits = phone.replace(/[^0-9]/g, "");
+    if (digits.startsWith("549") && digits.length === 13) return digits;
+    if (digits.startsWith("54") && digits.length === 12) return `549${digits.slice(2)}`;
+    if (digits.length === 10) return `549${digits}`;
+    return digits;
+};
+
 // --- DATA (Tu JSON) ---
 const DATA_SERVICIOS: ServiceCategory[] = [
     {
@@ -266,7 +276,7 @@ export default function ServicesSection() {
 
                                                     {item.phone && (
                                                         <a
-                                                            href={`https://wa.me/${item.phone.replace(/[^0-9]/g, '')}`}
+                                                            href={`https://wa.me/${toWhatsApp(item.phone)}`}
                                                             target="_blank"
                                                             className="shrink-0 inline-flex items-center justify-center gap-2 bg-green-50 text-green-700 px-4 py-2 rounded-xl text-xs font-bold hover:bg-green-100 transition-colors"
                                                         >
