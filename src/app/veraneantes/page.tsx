@@ -76,7 +76,7 @@ export default function GuiaVecino() {
                 {SUSPENSION_ACTIVA ? "jueves 30/4" : "Lunes y Viernes"}
               </span>
               <p className="text-xl md:text-2xl font-bold text-gray-700 leading-snug">
-                A partir de las 08:00 hs
+                {DATA_RESIDUOS_HUMEDOS[0].zona}
               </p>
               {SUSPENSION_ACTIVA && (
                 <p className="text-sm font-semibold text-gray-500 mt-2">
