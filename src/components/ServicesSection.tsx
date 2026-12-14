@@ -126,7 +126,8 @@ const DATA_SERVICIOS: ServiceCategory[] = [
             { name: "Gomero", contactName: "Leo Olea", location: "Ruta 340 Km 19 (El Portezuelo - Valle de San Javier)" },
             { name: "Albañil", contactName: "Esteban Fernandez", phone: "3812362828" },
             { name: "Jardinero", contactName: "Esteban Fernandez", phone: "3812362828" },
-            { name: "Jardinero", contactName: "Isaias Herrera", phone: "3814472675" }
+            { name: "Jardinero", contactName: "Isaias Herrera", phone: "3814472675" },
+            { name: "Jardinero", contactName: "Jorge Aguilera", phone: "+54 9 381 657-8278" }
         ]
     },
     {
