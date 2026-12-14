@@ -97,7 +97,8 @@ const DATA_SERVICIOS: ServiceCategory[] = [
             { name: "Cabañas Dos Teros", phone: "3816903185" },
             { name: "Alquiler Temporario de Casas", contactName: "Marina de Heredia", phone: "3814562666" },
             { name: "La Pedrera de Raco", phone: "3815179486" },
-            { name: "Hotel Del Valle", location: "Raco Km 24 Valle Hermoso" }
+            { name: "Hotel Del Valle", location: "Raco Km 24 Valle Hermoso" },
+            { name: "Camping del Monasterio Benedictino", contactName: "Estela Toledo", phone: "3814766009" }
         ]
     },
     {
