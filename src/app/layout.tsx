@@ -31,11 +31,11 @@ export const metadata: Metadata = {
   // 1. TÍTULO OPTIMIZADO: Incluye "Tucumán" y palabras clave de turismo
   title: {
     template: "%s | Comuna de Raco, Tucumán",
-    default: "Comuna de Raco | Turismo y Naturaleza en Tucumán - Verano 2026",
+    default: "Comuna de Raco | Turismo y Naturaleza en Tucumán - Verano 2027",
   },
   
   // 2. DESCRIPCIÓN VENDEDORA: Ataca la intención de búsqueda "qué hacer" y "dónde queda"
-  description: "Descubrí Raco, el paraíso de las Yungas a solo 50km de San Miguel de Tucumán. Guía oficial de turismo, trekking, alojamiento, gastronomía y agenda de verano 2026.",
+  description: "Descubrí Raco, el paraíso de las Yungas a solo 50km de San Miguel de Tucumán. Guía oficial de turismo, trekking, alojamiento, gastronomía y agenda de verano 2027.",
   
   authors: [{ name: "Leonardo Palavecino" }],
   
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   keywords: [
     "Raco Tucumán",
     "Turismo en Tucumán",
-    "Verano 2026 Tucumán",
+    "Verano 2027 Tucumán",
     "Lugares para visitar en Tucumán",
     "Trekking Yungas",
     "Alojamiento en Raco",
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     title: "Visitá Raco | Naturaleza y Cultura en Tucumán",
-    description: "Tu guía oficial para el Verano 2026. Encontrá hospedaje, senderos y la mejor gastronomía de las Yungas.",
+    description: "Tu guía oficial para el Verano 2027. Encontrá hospedaje, senderos y la mejor gastronomía de las Yungas.",
     url: "/",
     siteName: "Comuna de Raco Oficial",
     images: [
@@ -94,7 +94,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Comuna de Raco | Tucumán",
-    description: "Viví el verano 2026 en Raco. Trekking, ferias y naturaleza.",
+    description: "Viví el verano 2027 en Raco. Trekking, ferias y naturaleza.",
     images: ["/imagenes/raco_isologo.png"], // Lo mismo acá
   },
   

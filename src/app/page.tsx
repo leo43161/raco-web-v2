@@ -49,7 +49,7 @@ export default function Home() {
           >
             <div className="inline-flex items-center gap-2 bg-naranja text-white px-6 py-2 rounded-full font-bold shadow-lg mb-6 transform -rotate-2 hover:rotate-0 transition-transform cursor-default border border-white/20">
               <Sun size={18} fill="currentColor" className="text-yellow-200" />
-              TEMPORADA 2026
+              TEMPORADA 2027
             </div>
 
             <div className="flex justify-center items-center">
@@ -79,7 +79,7 @@ export default function Home() {
                 className="w-full sm:w-auto px-8 py-4 bg-primary hover:bg-green-800 text-white rounded-2xl font-bold transition-all shadow-xl hover:-translate-y-1 flex items-center justify-center gap-3 border-b-4 border-green-900"
               >
                 <Calendar size={20} />
-                Actividades Verano 2026
+                Actividades Verano 2027
               </Link>
               <Link
                 href="/veraneantes"

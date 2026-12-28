@@ -50,7 +50,7 @@ export default function Footer() {
                 <Link href="/veraneantes" className="hover:text-naranja-light transition-colors">Guía del Vecino</Link>
               </li>
               <li>
-                <Link href="/#agenda" className="hover:text-naranja-light transition-colors">Agenda 2026</Link>
+                <Link href="/#agenda" className="hover:text-naranja-light transition-colors">Agenda 2027</Link>
               </li>
               <li>
                 <Link href="/#catalogo" className="hover:text-naranja-light transition-colors">Comercios y Servicios</Link>
