@@ -10,7 +10,10 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import AvisoFeriadoResiduos from "@/components/AvisoFeriadoResiduos";
+import AvisoTemporadaAlta, { useTemporadaAlta } from "@/components/AvisoTemporadaAlta";
 import {
+  DIAS_RECOLECCION,
+  TEMPORADA_ALTA,
   DATA_CAPS,
   DATA_RESIDUOS_SECOS,
   DATA_RESIDUOS_HUMEDOS,
@@ -24,6 +27,9 @@ import {
 } from "@/data/guia";
 
 export default function GuiaVecino() {
+  const temporadaAlta = useTemporadaAlta();
+  const diasRecoleccion = temporadaAlta ? TEMPORADA_ALTA.dias : DIAS_RECOLECCION;
+
   return (
     <main className="bg-background min-h-screen pb-20 font-sans selection:bg-naranja-light selection:text-white">
 
@@ -52,6 +58,7 @@ export default function GuiaVecino() {
 
         {/* --- PLACA FERIADO: primera card después del header (se oculta sola) --- */}
         <AvisoFeriadoResiduos />
+        <AvisoTemporadaAlta />
 
         {/* Banner Obligatorio */}
         <div className="bg-red-600 text-white p-4 rounded-2xl flex items-center justify-center shadow-lg text-center">
@@ -73,7 +80,7 @@ export default function GuiaVecino() {
             {/* Placa Grande de Horario */}
             <div className="bg-background p-8 rounded-2xl border-2 border-dashed border-naranja/30 text-center mb-6">
               <span className="block text-naranja font-black text-2xl md:text-4xl mb-2 uppercase italic">
-                {SUSPENSION_ACTIVA ? "jueves 30/4" : "Lunes y Viernes"}
+                {SUSPENSION_ACTIVA ? "jueves 30/4" : diasRecoleccion}
               </span>
               <p className="text-xl md:text-2xl font-bold text-gray-700 leading-snug">
                 {DATA_RESIDUOS_HUMEDOS[0].zona}
@@ -194,6 +201,26 @@ export default function GuiaVecino() {
                     </li>
                   ))}
                 </ul>
+                {caps.contacto && (
+                  <a
+                    href={`tel:${caps.contacto}`}
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-rojo hover:underline"
+                  >
+                    <Phone size={14} /> {caps.contacto}
+                  </a>
+                )}
+                {caps.imagen && (
+                  <a href={caps.imagen} target="_blank" rel="noopener noreferrer" className="block mt-4 group">
+                    <img
+                      src={caps.imagen}
+                      alt={`Servicios de ${caps.nombre}`}
+                      className="w-full rounded-2xl border border-gray-100 shadow-sm group-hover:opacity-90 transition-opacity"
+                    />
+                    <span className="block text-[11px] text-gray-400 font-bold uppercase tracking-wide mt-2 text-center">
+                      Tocá la imagen para verla en grande
+                    </span>
+                  </a>
+                )}
               </div>
             ))}
           </div>
@@ -247,7 +274,7 @@ export default function GuiaVecino() {
                     {norma.id === 'plogging' && (
                       <span className="mt-2.5 w-2 h-2 rounded-full bg-secondary shrink-0" />
                     )}
-                    {p}
+                    {p.replace("{dias}", diasRecoleccion)}
                   </p>
                 ))}
               </div>

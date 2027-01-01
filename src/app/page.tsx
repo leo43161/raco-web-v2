@@ -22,6 +22,7 @@ import ActivitiesSection from "@/components/ActivitiesSection";
 import { TELEFONOS } from "@/data/guia";
 import ServicesSection from "@/components/ServicesSection";
 import AvisoFeriadoResiduos from "@/components/AvisoFeriadoResiduos";
+import AvisoTemporadaAlta from "@/components/AvisoTemporadaAlta";
 
 export default function Home() {
   return (
@@ -31,7 +32,7 @@ export default function Home() {
       <section className="relative h-min-[85vh] flex items-center justify-center overflow-hidden shadow-2xl mx-0 mt-0 pb-14 rounded-b-[3rem] border-b-8 border-naranja">
         <div className="absolute inset-0 z-0">
           <Image
-            src="img/home/hero.webp"
+            src="/img/home/hero.webp"
             alt="Paisaje de Raco"
             fill
             className="object-cover"
@@ -54,7 +55,7 @@ export default function Home() {
 
             <div className="flex justify-center items-center">
               <Image
-                src="img/home/raco_isologo.webp"
+                src="/img/home/raco_isologo.webp"
                 alt="Paisaje de Raco"
                 className="object-contain"
                 priority
@@ -96,10 +97,26 @@ export default function Home() {
       {/* --- AVISO FERIADO: primera card después del header (se oculta sola) --- */}
       <div className="container mx-auto px-4 mt-6 relative z-30">
         <AvisoFeriadoResiduos />
+        <AvisoTemporadaAlta />
       </div>
 
       {/* --- 2. ZONA DE ACCIÓN (TABLERO DE SERVICIOS) --- */}
       <section className="container mx-auto px-4 mt-4 relative z-30 mb-10">
+
+        {/* GRUPO 0: BOMBEROS VOLUNTARIOS */}
+        <Link
+          href="/bomberos"
+          className="group flex items-center gap-3 bg-white px-5 py-3.5 rounded-2xl shadow-lg border-b-4 border-red-500 hover:scale-[1.02] transition-all mb-4"
+        >
+          <div className="bg-red-100 p-2.5 rounded-full text-red-600 shrink-0">
+            <Flame size={20} />
+          </div>
+          <div className="flex flex-col min-w-0">
+            <span className="font-bold text-gray-700 leading-tight">Bomberos Voluntarios de Raco</span>
+            <span className="text-xs text-gray-500">Conocé el cuartel y cómo colaborar</span>
+          </div>
+          <ArrowRight size={18} className="ml-auto shrink-0 text-red-600 group-hover:translate-x-1 transition-transform" />
+        </Link>
 
         {/* GRUPO 1: SERVICIOS DIARIOS */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">

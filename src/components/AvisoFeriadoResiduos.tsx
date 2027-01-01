@@ -9,7 +9,7 @@ import { AVISO_FERIADO_RESIDUOS, FECHA_FIN_FERIADO, TELEFONOS } from "@/data/gui
 // Se renderiza en el HTML estático y, ya en el navegador, se oculta sola
 // si la fecha actual pasó FECHA_FIN_FERIADO (no depende de la fecha de build).
 export default function AvisoFeriadoResiduos({ className = "" }: { className?: string }) {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     setVisible(new Date() < FECHA_FIN_FERIADO);

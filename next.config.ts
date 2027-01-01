@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
   /* basePath: process.env.NODE_ENV === 'production' ? '/v2' : '', */ // Importante para el subdirectorio
   images: { unoptimized: true },
   trailingSlash: true,
-  reactCompiler: true,
+  // ponytail: react-compiler babel loader panics Turbopack on HMR (Next 16.1). Re-enable in dev when upstream fixes it.
+  reactCompiler: process.env.NODE_ENV === 'production',
 };
 
 export default nextConfig;

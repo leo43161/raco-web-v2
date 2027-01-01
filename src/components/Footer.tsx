@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import IconWhatsapp from "../icon/whatsapp.svg";
 import { ReactSVG } from "react-svg";
-console.log(IconWhatsapp);
 export default function Footer() {
   return (
     <footer className="bg-primary text-white pt-16 pb-8 border-t-8 border-naranja-light">

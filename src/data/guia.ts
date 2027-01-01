@@ -19,6 +19,7 @@ export interface InfoCAPS {
   ubicacion: string;
   horarios: string[];
   contacto?: string;
+  imagen?: string; // Flyer con el detalle de servicios
 }
 
 // --- 1. DATOS DE SALUD (CAPS) ---
@@ -27,25 +28,35 @@ export const DATA_CAPS: InfoCAPS[] = [
     nombre: "CAPS Raco",
     ubicacion: "Ruta 341 km 22",
     horarios: [
-      "Guardia de Enfermería: 24 hs.",
-      "Médicos: Martes, Miércoles, Jueves y Fines de Semana (07:00 a 19:00 hs)."
+      "Enfermería: Lunes a Viernes de 07:00 a 19:00 hs.",
+      "Enfermería: Sábados, Domingos y Feriados 24 hs.",
+      "Médico: Lunes y Viernes de 08:00 a 13:00 hs.",
+      "Médico: Martes, Miércoles y Jueves de 08:00 a 17:00 hs.",
+      "Médico: Fines de semana y Feriados de 07:00 a 19:00 hs."
     ]
   },
   {
     nombre: "CAPS Dominga Guerrero",
     ubicacion: "Ruta 340 km 14 (Valle de San Javier)",
     horarios: [
-      "Pediatra: Lunes a Viernes (07:00 a 13:00 hs).",
-      "Enfermería: Lunes a Viernes (Mañana y Tarde)."
+      "Clínico: Lunes, Miércoles y Viernes (Mañana y Tarde).",
+      "Pediatría: Lunes a Viernes (Mañana).",
+      "Fonoaudióloga: Lunes (Mañana y Tarde).",
+      "Obstetra: Miércoles (Mañana y Tarde).",
+      "Odontóloga: Martes, Miércoles y Jueves (Mañana).",
+      "Nutricionista: Miércoles cada 15 días y Viernes (Mañana y Tarde).",
+      "Enfermería: Lunes a Viernes (Mañana y Tarde).",
+      "Farmacia: Lunes a Viernes (Mañana y Tarde)."
     ],
-    contacto: "3815662715"
+    contacto: "3815662715",
+    imagen: "/img/caps/dominga-guerrero.jpg"
   },
   {
-    nombre: "CAPS CARLOS MURGA",
+    nombre: "CAPS Carlos Murga",
     ubicacion: "Ruta 341 km 30 (El Siambón)",
     horarios: [
-      "Abierto: Lunes a Viernes (07:30 a 19:00 hs).",
-      "Enfermería y Médico: Lunes a Viernes (08:00 a 13:00 hs)."
+      "Enfermería: de 07:00 a 19:00 hs.",
+      "Médico: de 08:00 a 13:00 hs."
     ]
   }
 ];
@@ -70,6 +81,24 @@ export const DATA_RESIDUOS_HUMEDOS: CronogramaResiduos[] = SUSPENSION_ACTIVA
 
 export const NOTA_RESIDUOS = "Los residuos secos deben depositarse después de las 12:00 hs. Para residuos especiales (chatarra o escombros), comunicarse con la Comuna.";
 export const NOTA_RESIDUOS_HUMEDOS = "Respetar el día y horario establecido. De lo contrario, no sacar la basura para mantener la limpieza.";
+
+// --- TEMPORADA ALTA: HORARIO ESPECIAL DE RECOLECCIÓN (ENERO 2027) ---
+// Entra y sale solo en el navegador del visitante (hora argentina, -03:00).
+// Fuera de este rango rige DIAS_RECOLECCION.
+export const DIAS_RECOLECCION = "Lunes y Viernes";
+export const TEMPORADA_ALTA = {
+  desde: new Date("2027-01-02T06:00:00-03:00"),
+  hasta: new Date("2027-02-01T00:00:00-03:00"),
+  titulo: "Enero 2027 · Temporada alta",
+  dias: "Lunes, Miércoles y Viernes",
+  hora: "7 hs",
+  zonas: ["Raco", "El Siambón", "Valle de San Javier"],
+  recordatorios: [
+    "Recordá respetar los horarios de recolección y no sacar la basura fuera del mismo.",
+    "Separá tus residuos, es obligatorio.",
+    "Sacá los residuos reciclables en bolsa separada."
+  ]
+};
 
 // --- FERIADO: REPROGRAMACIÓN PUNTUAL DE LA RECOLECCIÓN ---
 // La placa se oculta sola en el navegador del visitante a partir de esta fecha
@@ -114,7 +143,7 @@ export const DATA_NORMATIVAS: SeccionGuia[] = [
     titulo: "¡Juntos construimos un Raco más limpio!",
     bajada: "Pequeñas acciones de cada uno hacen una gran diferencia para toda la comunidad.",
     contenido: [
-      "Cumplí con el horario de recolección de residuos establecido (Lunes y Viernes, a partir de las 7hs).",
+      "Cumplí con el horario de recolección de residuos establecido ({dias}, a partir de las 7hs).",
       "Si ves basura y podés levantarla, hacelo aunque no sea tuya.",
       "No dejes los residuos en el suelo ni al alcance de perros u otros animales.",
       "No uses el espacio público ni sitios baldíos como basural improvisado.",
