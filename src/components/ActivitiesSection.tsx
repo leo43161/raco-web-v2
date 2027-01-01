@@ -1,13 +1,13 @@
 "use client";
 /* @/components/ActivitiesSection.tsx */
-import { useState, useMemo } from "react";
+import { useState, useMemo, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import {
   Mountain,
   MapPin,
   ShoppingBag,
   Footprints,
-  Music,
+  Download,
   PartyPopper,
   Calendar,
   Clock,
@@ -47,132 +47,93 @@ interface Ocurrencia extends EventoBase {
   badge?: string;
 }
 
-// --- DATA: CRONOGRAMA DE ACTIVIDADES RACO 2026 ---
-const RAW_DATA: Evento[] = [
-  // ============ AGOSTO 2026 ============
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "22/08/2026", activity: "Trekking Raco/Portezuelo", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "22/08/2026", activity: "Trekking Portezuelo/Raco", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "22/08/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "23/08/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "caminata", municipio: "Raco", date: "23/08/2026", activity: "Paseo Atahualpa Yupanqui", location: "Casa de la Cultura, Ruta 341 Km 20", time: "16:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "29/08/2026", activity: "Trekking Vuelta al Maciel", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "29/08/2026", activity: "Trekking Telégrafo", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "29/08/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "30/08/2026", activity: "Trekking Cumbres Chica", location: "Casa de la Cultura, Ruta 341 Km 20", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "30/08/2026", activity: "Trekking Bosque de las Acacias", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "30/08/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-
-  // ============ SEPTIEMBRE 2026 ============
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "05/09/2026", activity: "Trekking Raco/Portezuelo", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "05/09/2026", activity: "Trekking Portezuelo/Raco", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "05/09/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "06/09/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "caminata", municipio: "Raco", date: "06/09/2026", activity: "Paseo Atahualpa Yupanqui", location: "Casa de la Cultura, Ruta 341 Km 20", time: "16:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "12/09/2026", activity: "Trekking Vuelta al Maciel", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "12/09/2026", activity: "Trekking Telégrafo", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "12/09/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "13/09/2026", activity: "Trekking Cumbres Chica", location: "Casa de la Cultura, Ruta 341 Km 20", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "13/09/2026", activity: "Trekking Bosque de las Acacias", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "13/09/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "19/09/2026", activity: "Trekking Raco/Portezuelo", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "19/09/2026", activity: "Trekking Portezuelo/Raco", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "19/09/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "20/09/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "caminata", municipio: "Raco", date: "20/09/2026", activity: "Paseo Atahualpa Yupanqui", location: "Casa de la Cultura, Ruta 341 Km 20", time: "16:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "26/09/2026", activity: "Trekking Vuelta al Maciel", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "26/09/2026", activity: "Trekking Telégrafo", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "26/09/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "27/09/2026", activity: "Trekking Cumbres Chica", location: "Casa de la Cultura, Ruta 341 Km 20", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "27/09/2026", activity: "Trekking Bosque de las Acacias", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "27/09/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-
-  // ============ OCTUBRE 2026 ============
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "03/10/2026", activity: "Trekking Raco/Portezuelo", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "03/10/2026", activity: "Trekking Portezuelo/Raco", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "03/10/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "04/10/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "caminata", municipio: "Raco", date: "04/10/2026", activity: "Paseo Atahualpa Yupanqui", location: "Casa de la Cultura, Ruta 341 Km 20", time: "16:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "10/10/2026", activity: "Trekking Vuelta al Maciel", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "10/10/2026", activity: "Trekking Telégrafo", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "10/10/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "11/10/2026", activity: "Trekking Cumbres Chica", location: "Casa de la Cultura, Ruta 341 Km 20", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "11/10/2026", activity: "Trekking Bosque de las Acacias", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "11/10/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "12/10/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS", badge: "Feriado · Día del Respeto a la Diversidad Cultural" },
-  { kind: "puntual", category: "caminata", municipio: "Raco", date: "12/10/2026", activity: "Paseo Atahualpa Yupanqui", location: "Casa de la Cultura, Ruta 341 Km 20", time: "09:00 y 16:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "17/10/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "caminata", municipio: "Raco", date: "17/10/2026", activity: "Paseo Atahualpa Yupanqui", location: "Casa de la Cultura, Ruta 341 Km 20", time: "16:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "18/10/2026", activity: "Trekking Vuelta al Maciel", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "18/10/2026", activity: "Trekking Telégrafo", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "18/10/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "24/10/2026", activity: "Trekking Cumbres Chica", location: "Casa de la Cultura, Ruta 341 Km 20", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "24/10/2026", activity: "Trekking Bosque de las Acacias", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "24/10/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "25/10/2026", activity: "Trekking Raco/Portezuelo", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "25/10/2026", activity: "Trekking Portezuelo/Raco", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "25/10/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "31/10/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "caminata", municipio: "Raco", date: "31/10/2026", activity: "Paseo Atahualpa Yupanqui", location: "Casa de la Cultura, Ruta 341 Km 20", time: "16:00 HS" },
-
-  // ============ NOVIEMBRE 2026 ============
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "01/11/2026", activity: "Trekking Vuelta al Maciel", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "01/11/2026", activity: "Trekking Telégrafo", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "01/11/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "07/11/2026", activity: "Trekking Cumbres Chica", location: "Casa de la Cultura, Ruta 341 Km 20", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "07/11/2026", activity: "Trekking Bosque de las Acacias", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "07/11/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "08/11/2026", activity: "Trekking Raco/Portezuelo", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "08/11/2026", activity: "Trekking Portezuelo/Raco", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "08/11/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "14/11/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "caminata", municipio: "Raco", date: "14/11/2026", activity: "Paseo Atahualpa Yupanqui", location: "Casa de la Cultura, Ruta 341 Km 20", time: "16:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "15/11/2026", activity: "Trekking Vuelta al Maciel", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "15/11/2026", activity: "Trekking Telégrafo", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "15/11/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "21/11/2026", activity: "Trekking Cumbres Chica", location: "Casa de la Cultura, Ruta 341 Km 20", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "21/11/2026", activity: "Trekking Bosque de las Acacias", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "21/11/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "22/11/2026", activity: "Trekking Raco/Portezuelo", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "22/11/2026", activity: "Trekking Portezuelo/Raco", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "22/11/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "23/11/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS", badge: "Feriado · Día de la Soberanía Nacional" },
-  { kind: "puntual", category: "caminata", municipio: "Raco", date: "23/11/2026", activity: "Paseo Atahualpa Yupanqui", location: "Casa de la Cultura, Ruta 341 Km 20", time: "09:00 y 16:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "28/11/2026", activity: "Trekking Vuelta al Maciel", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "28/11/2026", activity: "Trekking Telégrafo", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "28/11/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "29/11/2026", activity: "Trekking Cumbres Chica", location: "Casa de la Cultura, Ruta 341 Km 20", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "29/11/2026", activity: "Trekking Bosque de las Acacias", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "29/11/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-
-  // ============ DICIEMBRE 2026 ============
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "05/12/2026", activity: "Trekking Raco/Portezuelo", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "05/12/2026", activity: "Trekking Portezuelo/Raco", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "05/12/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "06/12/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "caminata", municipio: "Raco", date: "06/12/2026", activity: "Paseo Atahualpa Yupanqui", location: "Casa de la Cultura, Ruta 341 Km 20", time: "16:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "07/12/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS", badge: "Feriado · Día no laborable con fines turísticos" },
-  { kind: "puntual", category: "caminata", municipio: "Raco", date: "07/12/2026", activity: "Paseo Atahualpa Yupanqui", location: "Casa de la Cultura, Ruta 341 Km 20", time: "09:00 y 16:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "08/12/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS", badge: "Feriado · Inmaculada Concepción de María" },
-  { kind: "puntual", category: "caminata", municipio: "Raco", date: "08/12/2026", activity: "Paseo Atahualpa Yupanqui", location: "Casa de la Cultura, Ruta 341 Km 20", time: "09:00 y 16:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "12/12/2026", activity: "Trekking Raco/Portezuelo", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "12/12/2026", activity: "Trekking Portezuelo/Raco", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "12/12/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "13/12/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "caminata", municipio: "Raco", date: "13/12/2026", activity: "Paseo Atahualpa Yupanqui", location: "Casa de la Cultura, Ruta 341 Km 20", time: "16:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "19/12/2026", activity: "Trekking Vuelta al Maciel", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "19/12/2026", activity: "Trekking Telégrafo", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "19/12/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "20/12/2026", activity: "Trekking Cumbres Chica", location: "Casa de la Cultura, Ruta 341 Km 20", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "20/12/2026", activity: "Trekking Bosque de las Acacias", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "20/12/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "25/12/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS", badge: "Feriado · Navidad" },
-  { kind: "puntual", category: "caminata", municipio: "Raco", date: "25/12/2026", activity: "Paseo Atahualpa Yupanqui", location: "Casa de la Cultura, Ruta 341 Km 20", time: "09:00 y 16:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "26/12/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
-  { kind: "puntual", category: "caminata", municipio: "Raco", date: "26/12/2026", activity: "Paseo Atahualpa Yupanqui", location: "Casa de la Cultura, Ruta 341 Km 20", time: "16:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "27/12/2026", activity: "Trekking Vuelta al Maciel", location: "Estación de Servicio Ruta 341 Km 25", time: "09:00 HS" },
-  { kind: "puntual", category: "trekking", municipio: "Raco", date: "27/12/2026", activity: "Trekking Telégrafo", location: "Club Juventud Unida, Ruta 340 Km 15", time: "09:00 HS" },
-  { kind: "puntual", category: "feria", municipio: "Raco", date: "27/12/2026", activity: "Feria de Producción Local", location: "Ruta 341 Km 17 Control Policial de Raco", time: "10:30 - 17:00 HS" },
+// Cronograma oficial de verano 2027 · public/doc/verano-2027.pdf
+const salidas: (Omit<EventoBase, "municipio"> & { dates: string[] })[] = [
+  {
+    category: "trekking", activity: "Trekking Raco / Portezuelo",
+    location: "Estación de Servicio, Ruta 341, km 25", time: "07:00 hs",
+    dates: ["29/12/2026", "21/01/2027", "13/02/2027"],
+  },
+  {
+    category: "trekking", activity: "Trekking Bosque de las Acacias",
+    location: "Club Juventud Unida, Ruta 340, km 15", time: "07:00 hs",
+    dates: ["31/12/2026", "23/01/2027", "16/02/2027"],
+  },
+  {
+    category: "caminata", activity: "Caminata Villa de Raco",
+    location: "Casa de la Cultura, Ruta 341, km 20", time: "09:00 hs",
+    dates: ["01/01/2027", "08/01/2027", "22/01/2027", "29/01/2027", "12/02/2027", "19/02/2027", "05/03/2027"],
+  },
+  {
+    category: "trekking", activity: "Trekking Siambón / Cascada Río Noque",
+    location: "Estación de Servicio, Ruta 341, km 25", time: "07:00 hs",
+    dates: ["02/01/2027", "26/01/2027", "18/02/2027"],
+  },
+  {
+    category: "trekking", activity: "Trekking Cumbres Chicas",
+    location: "Casa de la Cultura, Ruta 341, km 20", time: "07:00 hs",
+    dates: ["05/01/2027", "28/01/2027", "20/02/2027"],
+  },
+  {
+    category: "trekking", activity: "Trekking Telégrafo",
+    location: "Club Juventud Unida, Ruta 340, km 15", time: "07:00 hs",
+    dates: ["07/01/2027", "30/01/2027", "23/02/2027"],
+  },
+  {
+    category: "trekking", activity: "Trekking Vuelta al Maciel",
+    location: "Estación de Servicio, Ruta 341, km 25", time: "07:00 hs",
+    dates: ["09/01/2027", "02/02/2027", "25/02/2027"],
+  },
+  {
+    category: "feria", activity: "Feria de Producción Local",
+    location: "Casa de la Cultura, Ruta 341, km 20", time: "17:00 hs",
+    dates: ["09/01/2027", "16/01/2027", "23/01/2027", "30/01/2027", "06/02/2027", "13/02/2027", "20/02/2027", "27/02/2027", "06/03/2027"],
+  },
+  {
+    category: "feria", activity: "Feria de Producción Local",
+    location: "Casa de la Cultura, Ruta 341, km 20", time: "09:00 hs",
+    dates: ["10/01/2027", "17/01/2027", "24/01/2027", "31/01/2027", "07/02/2027", "14/02/2027", "21/02/2027", "28/02/2027"],
+  },
+  {
+    category: "trekking", activity: "Trekking Portezuelo / Raco",
+    location: "B° Privado El Portezuelo, acceso principal", time: "07:00 hs",
+    dates: ["12/01/2027", "04/02/2027", "27/02/2027"],
+  },
+  {
+    category: "trekking", activity: "Trekking Cruz de Yampa",
+    location: "Casa de la Cultura, Ruta 341, km 20", time: "07:00 hs",
+    dates: ["14/01/2027", "06/02/2027", "02/03/2027"],
+  },
+  {
+    category: "caminata", activity: "Caminata Villa / Rancho de Atahualpa",
+    location: "Casa de la Cultura, Ruta 341, km 20", time: "09:00 hs",
+    dates: ["15/01/2027", "05/02/2027", "26/02/2027"],
+  },
+  {
+    category: "trekking", activity: "Trekking La Sala / Río Grande",
+    location: "Escuela Carrone, Ruta 340, km 13", time: "07:00 hs",
+    dates: ["16/01/2027", "09/02/2027", "04/03/2027"],
+  },
+  {
+    category: "trekking", activity: "Trekking Cascada Escondida",
+    location: "Club Juventud Unida, Ruta 340, km 15", time: "07:00 hs",
+    dates: ["19/01/2027", "11/02/2027", "06/03/2027"],
+  },
+  {
+    category: "fiesta", activity: "Fiesta del Caballo Cerreño",
+    location: "Ruta 341, km 26", time: "07:00 a 21:00 hs",
+    dates: ["29/01/2027", "30/01/2027"],
+  },
+  {
+    category: "fiesta", activity: "Fiesta del Caballo Cerreño",
+    location: "Ruta 341, km 26", time: "07:00 a 04:00 hs",
+    dates: ["31/01/2027"],
+  },
 ];
+
+const RAW_DATA: Evento[] = salidas.flatMap(({ dates, ...actividad }) =>
+  dates.map(date => ({ ...actividad, municipio: "Raco", kind: "puntual" as const, date }))
+);
 
 // --- MOTOR DE OCURRENCIAS ---
 const VENTANA_DIAS = 60; // Cuántos días hacia adelante expande los recurrentes
@@ -240,6 +201,12 @@ function getOcurrencias(hoy: Date): Ocurrencia[] {
   return out;
 }
 
+const fechaRaco = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Argentina/Tucuman" });
+function observarFecha(actualizar: () => void) {
+  const timer = window.setInterval(actualizar, 60000);
+  return () => window.clearInterval(timer);
+}
+
 export default function ActivitiesSection() {
   const [filtro, setFiltro] = useState<string>("todos");
 
@@ -247,20 +214,16 @@ export default function ActivitiesSection() {
   const filtros = [
     { id: "todos", label: "Ver Todo", color: "bg-gray-800", text: "text-white" },
     { id: "trekking", label: "Trekking", color: "bg-green-100", text: "text-green-800", icon: Mountain },
-    { id: "caminata", label: "Paseos", color: "bg-orange-100", text: "text-orange-800", icon: Footprints },
+    { id: "caminata", label: "Caminatas", color: "bg-orange-100", text: "text-orange-800", icon: Footprints },
     { id: "feria", label: "Ferias", color: "bg-purple-100", text: "text-purple-800", icon: ShoppingBag },
-    { id: "cultura", label: "Cultura", color: "bg-blue-100", text: "text-blue-800", icon: Music },
     { id: "fiesta", label: "Festivales", color: "bg-red-100", text: "text-red-800", icon: PartyPopper },
   ];
 
-  // Ocurrencias futuras (puntuales + rangos activos + recurrentes expandidos)
-  const ocurrencias = useMemo(() => {
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-    return getOcurrencias(hoy);
-  }, []);
+  // El HTML estático parte de la agenda completa y se actualiza con la fecha de Raco.
+  const hoy = useSyncExternalStore(observarFecha, () => fechaRaco.format(), () => "29/12/2026");
+  const ocurrencias = useMemo(() => getOcurrencias(parseDate(hoy)), [hoy]);
 
-  // Helper para obtener mes y año (Ej: "JULIO 2026")
+  // Helper para obtener mes y año (Ej: "ENERO 2027")
   const getMonthYear = (date: Date) => {
     return date.toLocaleDateString("es-AR", { month: "long", year: "numeric" }).toUpperCase();
   };
@@ -311,12 +274,11 @@ export default function ActivitiesSection() {
     }
   };
 
-  const handleActivityClick = (actividad: Ocurrencia) => {
+  const consultaWhatsApp = (actividad: Ocurrencia) => {
     const numero = "5493816908950";
     const fechaStr = actividad.fecha.toLocaleDateString("es-AR");
     const mensaje = `Hola! Quisiera más información sobre la actividad "${actividad.activity}" del día ${fechaStr}.`;
-    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
-    window.open(url, '_blank');
+    return `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
   };
 
   return (
@@ -326,8 +288,24 @@ export default function ActivitiesSection() {
       <div className="mb-4">
         <h2 className="text-2xl md:text-3xl font-black text-gray-800 mb-6 flex items-center gap-2">
           <Calendar className="text-naranja" />
-          Agenda de Actividades 2026
+          Agenda de verano 2027
         </h2>
+
+        <div className="mb-5 rounded-2xl bg-white p-5 text-sm text-gray-700 shadow-sm space-y-3">
+          <p className="font-bold text-primary">Del 29 de diciembre de 2026 al 6 de marzo de 2027</p>
+          <p>
+            <strong>Los trekkings guiados y las caminatas son a la gorra.</strong> Llegá puntual al punto de encuentro
+            con calzado de buen agarre, gorra, protector solar y suficiente agua.
+          </p>
+          <p>
+            Para inscripciones, consultas y estado de los senderos, llamá al{" "}
+            <a className="font-bold text-primary underline" href="tel:+543816908950">3816908950</a> o al{" "}
+            <a className="font-bold text-primary underline" href="tel:+543815237903">3815237903</a>.
+          </p>
+          <a href="/doc/verano-2027.pdf" download className="inline-flex items-center gap-2 font-bold text-primary hover:underline">
+            <Download size={18} /> Descargar cronograma completo (PDF)
+          </a>
+        </div>
 
         {/* --- FILTROS HORIZONTALES (Scrollable en móvil) --- */}
         <div className="flex gap-3 overflow-x-auto py-2 scrollbar-hide snap-x overflow-y-visible pl-4">
@@ -337,6 +315,7 @@ export default function ActivitiesSection() {
             return (
               <button
                 key={f.id}
+                aria-pressed={isActive}
                 onClick={() => setFiltro(f.id)}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all border snap-start z-10 ${isActive
                   ? "bg-primary text-white border-primary shadow-lg scale-105"
@@ -354,7 +333,9 @@ export default function ActivitiesSection() {
       {/* --- LISTA TIPO AGENDA --- */}
       <div className="flex flex-col gap-8">
         {/* Sin AnimatePresence: con varios meses (varios hijos) los nodos salientes no se desmontan al cambiar de filtro */}
-        {Object.keys(groupedData).length > 0 ? (
+        {ocurrencias.length === 0 ? (
+          <p className="text-center text-gray-600">Finalizó la agenda de verano 2027.</p>
+        ) : Object.keys(groupedData).length > 0 ? (
             Object.keys(groupedData).map((month) => (
               <motion.div
                 key={`${filtro}-${month}`}
@@ -374,10 +355,12 @@ export default function ActivitiesSection() {
                     const catColor = getCategoryColor(item.category);
 
                     return (
-                      <div
+                      <a
                         key={idx}
-                        onClick={() => handleActivityClick(item)}
-                        className="group flex bg-white rounded-2xl p-4 border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200 transition-all relative overflow-hidden cursor-pointer"
+                        href={consultaWhatsApp(item)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex text-left bg-white rounded-2xl p-4 border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200 transition-all relative overflow-hidden cursor-pointer"
                       >
                         {/* Indicador de Color Lateral */}
                         <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${catColor}`} />
@@ -393,7 +376,7 @@ export default function ActivitiesSection() {
                           {/* Categoría + badge de recurrencia/rango */}
                           <div className="flex items-center gap-1.5 mb-1 flex-wrap">
                             <span className={`text-[10px] font-bold uppercase tracking-wider w-fit px-2 py-0.5 rounded-md ${getCategoryBadge(item.category)}`}>
-                              {item.category === 'caminata' ? 'paseo' : item.category === 'fiesta' ? 'festival' : item.category}
+                              {item.category === 'fiesta' ? 'festival' : item.category}
                             </span>
                             {item.badge && (
                               <span className="text-[10px] font-bold uppercase tracking-wider w-fit px-2 py-0.5 rounded-md bg-gray-100 text-gray-500 flex items-center gap-1">
@@ -403,7 +386,7 @@ export default function ActivitiesSection() {
                             )}
                           </div>
 
-                          <h4 className="font-bold text-gray-800 leading-tight mb-1.5 line-clamp-2">
+                          <h4 className="font-bold text-gray-800 leading-tight mb-1.5">
                             {item.activity}
                           </h4>
 
@@ -414,12 +397,12 @@ export default function ActivitiesSection() {
                             </div>
                             <div className="flex items-center gap-1.5 text-xs text-gray-400">
                               <MapPin size={12} className="shrink-0" />
-                              <span className="truncate">{item.municipio} · {item.location}</span>
+                              <span className="break-words">{item.municipio} · {item.location}</span>
                             </div>
                           </div>
                         </div>
 
-                      </div>
+                      </a>
                     );
                   })}
                 </div>
