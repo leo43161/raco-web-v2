@@ -32,7 +32,7 @@ export default function Footer() {
                     svg.setAttribute('width', '20px');
                     svg.setAttribute('height', '20px');
                   }}
-                  src={"img/icon/whatsapp.svg"}
+                  src={"/img/icon/whatsapp.svg"}
                 />
               </a>
             </div>
